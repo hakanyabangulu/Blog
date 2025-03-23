@@ -1,0 +1,146 @@
+﻿@model MvBlog.Models.AdminUsers
+@{ Layout = null; }
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        /* Ana dış konteyner */
+        .outer-container {
+            max-width: 500px;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* İçerik konteyneri */
+        .inner-container {
+            max-width: 400px;
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin: auto;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 26px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+            color: #333;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .error {
+            color: #e74c3c;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        /* Simgelerin stili */
+        .icon {
+            color: #007bff;
+            font-size: 22px;
+            margin-right: 10px;
+        }
+
+        /* Animasyon efekti */
+        
+    </style>
+</head>
+<body>
+    <div class="outer-container">
+        <div class="inner-container">
+
+            <h2>Giriş Yap</h2>
+            <form method="post">
+                <div>
+                    <span class="icon">&#128100;</span>
+                    <label for="username">Kullanıcı Adı</label>
+                    <input type="text" id="username" name="username" placeholder="Kullanıcı Adı">
+                </div>
+                <div>
+                    <span class="icon">&#128274;</span>
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" name="password" placeholder="Şifre">
+                </div>
+                <div>
+                    <input type="submit" value="Giriş Yap">
+                </div>
+                <div class="error">
+                    @Html.ValidationSummary(true, "", new { @class = "error" })
+                    @if (ViewBag.Error != null)
+                    {
+                        <p>@ViewBag.Error</p>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

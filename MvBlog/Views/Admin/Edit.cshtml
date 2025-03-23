@@ -1,0 +1,38 @@
+﻿@model MvBlog.Models.Posts
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit - @Model.Title</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Düzenle: @Model.Title</h2>
+
+        <!-- Form Başlangıcı -->
+        <form method="post" action="@Url.Action("Edit", "Admin", new { id = Model.Id })">
+            @Html.AntiForgeryToken() <!-- CSRF Koruması İçin Token Ekleyin -->
+
+            <div class="form-group">
+                <label for="title">Başlık</label>
+                <input type="text" class="form-control" id="title" name="title" value="@Model.Title" required />
+            </div>
+
+            <div class="form-group">
+                <label for="content">İçerik</label>
+                <textarea class="form-control" id="content" name="content" rows="5" required>@Model.Content</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success">Düzenlemeyi Kaydet</button>
+        </form>
+        <!-- Form Sonu -->
+    </div>
+</body>
+</html>

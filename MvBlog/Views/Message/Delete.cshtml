@@ -1,0 +1,23 @@
+﻿@model MvBlog.Models.ContactMessages
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container mt-5">
+    <h2>Mesajı Sil</h2>
+    <p><strong>@Model.Name</strong> tarafından gönderilen bu mesajı silmek istediğinizden emin misiniz?</p>
+
+    <div class="alert alert-warning">
+        <p><strong>Mesaj:</strong> @Model.Message</p>
+        <p><strong>E-Posta:</strong> @Model.Email</p>
+        <p><strong>Gönderim Tarihi:</strong> @Model.CreatedAt</p>
+    </div>
+
+    <form method="post" action="@Url.Action("Delete", "Message")">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger">Sil</button>
+        <a href="@Url.Action("Messages", "Message")" class="btn btn-secondary">İptal</a>
+    </form>
+</div>

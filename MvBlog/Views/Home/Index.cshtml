@@ -1,0 +1,213 @@
+﻿@model IEnumerable<MvBlog.Models.Posts>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Sayfa Başlığı ve Filtreleme -->
+<div class="container text-center mt-5">
+    <h1 class="display-4 text-primary">🌍 Blog Dünyası</h1>
+    <p class="lead text-muted">İlginç ve bilgilendirici blog yazılarını burada keşfedin.</p>
+
+    <!-- Arama ve Kategori Seçimi -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-4">
+            <input type="text" id="searchInput" class="form-control" placeholder="🔍 Blog ara...">
+        </div>
+        <div class="col-md-3">
+            <select id="categoryFilter" class="form-control">
+                <option value="">📂 Tüm Kategoriler</option>
+                @foreach (var category in Model.Select(p => p.Categories.Name).Distinct())
+                {
+                    <option value="@category">@category</option>
+                }
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Blog Yazıları Listesi -->
+<div class="container mt-4">
+    <div class="row" id="blogContainer">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var post in Model)
+            {
+                int wordCount = post.Content.Split(' ').Length;
+                int readTime = (int)Math.Ceiling(wordCount / 200.0); // 200 kelime/dk okuma hızı
+
+                <div class="col-md-4 mb-4 blog-post" data-category="@post.Categories.Name" data-title="@post.Title.ToLower()">
+                    <div class="card shadow-lg border-light rounded custom-card">
+                        <div class="card-header bg-gradient-primary text-white">
+                            <h5 class="card-title">@post.Title</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                @Html.Raw(post.Content.Length > 200 ? post.Content.Substring(0, 200) + "..." : post.Content)
+                            </p>
+                            <p><strong>📂 Kategori:</strong> @post.Categories.Name</p>
+                            <p><strong>⏳ Okuma Süresi:</strong> ~@readTime dk</p>
+
+                            <!-- Beğenme ve Favorilere Ekleme -->
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="@Url.Action("Details", "Home", new { id = post.Id })" class="btn btn-info">📖 Devamını Oku</a>
+                                <button class="btn btn-outline-danger like-btn" id="like-btn-@post.Id" data-post-id="@post.Id">❤️ 0</button>
+                            </div>
+                        </div>
+                        <div class="card-footer text-muted">
+                            <small>
+                                🕒 @(post.CreatedAt.HasValue ? post.CreatedAt.Value.ToString("dd MMM yyyy") : "Bilinmiyor")
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-warning" role="alert">
+                📌 Şu anda yayınlanmış bir yazı bulunmamaktadır.
+            </div>
+        }
+    </div>
+</div>
+
+<!-- JavaScript Eklemeleri -->
+<script>
+    // Blog Arama Fonksiyonu
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let searchText = this.value.toLowerCase();
+        let posts = document.querySelectorAll(".blog-post");
+
+        posts.forEach(post => {
+            let title = post.getAttribute("data-title");
+            post.style.display = title.includes(searchText) ? "block" : "none";
+        });
+    });
+
+    // Kategori Filtreleme
+    document.getElementById("categoryFilter").addEventListener("change", function () {
+        let selectedCategory = this.value;
+        let posts = document.querySelectorAll(".blog-post");
+
+        posts.forEach(post => {
+            let category = post.getAttribute("data-category");
+            post.style.display = (selectedCategory === "" || category === selectedCategory) ? "block" : "none";
+        });
+    });
+
+    // Beğeni Sayacı - Kullanıcı başına bir beğeni
+    document.querySelectorAll(".like-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            let postId = this.getAttribute("data-post-id");
+            let likeKey = "liked-" + postId;
+
+            if (!localStorage.getItem(likeKey)) {
+                // İlk kez beğenilmiş, beğeniyi kaydediyoruz
+                let count = parseInt(this.innerText.replace("❤️ ", ""));
+                this.innerText = `❤️ ${count + 1}`;
+                localStorage.setItem(likeKey, "true"); // Kullanıcının beğenisini kaydediyoruz
+            } else {
+                alert("Sadece bir kez beğenebilirsiniz!");
+            }
+        });
+    });
+</script>
+
+<!-- CSS Geliştirmeleri -->
+<style>
+    /* Blog Yazı Kartları */
+    .custom-card {
+        background-color: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e0e0e0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%; /* Kartları eşit boyutta tutar */
+        min-height: 400px; /* Kart yüksekliğini minimal tutar */
+    }
+
+    /* Card Header */
+    .card-header {
+        background: linear-gradient(135deg, #3498db, #1f6f91);
+        color: white;
+        font-weight: bold;
+        text-transform: uppercase;
+        padding: 10px 15px;
+    }
+
+    /* Kart içeriği büyütme */
+    .card-body {
+        flex-grow: 1; /* Kart içeriklerinin esneyebilmesini sağlar */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; /* Kart içerisindeki elemanları düzgün yerleştirir */
+    }
+
+    /* Card hover efekti */
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* Blog yazıları listesini hizalamak */
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between; /* Kartlar arasındaki boşluğu eşitler */
+    }
+
+    .blog-post {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch; /* Kartların boyutları eşit olur */
+    }
+
+    /* Card başlıkları */
+    .card-header h5 {
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.5rem; /* Başlık boyutunu biraz küçültür */
+        line-height: 1.2;
+    }
+
+    /* Card metni */
+    .card-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: #7f8c8d;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Kategori ve okuma süresi için stil */
+    .card-body p {
+        font-size: 0.9rem;
+        color: #7f8c8d;
+        margin-bottom: 10px;
+    }
+
+    /* Footer kısmı */
+    .card-footer {
+        background-color: #f4f7fa;
+        margin-top: auto; /* Footer kısmı her zaman kartın altına kayar */
+    }
+
+    /* Butonlar */
+    .btn-info {
+        background-color: #2980b9;
+        border: none;
+        font-weight: bold;
+        padding: 10px 20px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-info:hover {
+            background-color: #1f6f91;
+        }
+</style>

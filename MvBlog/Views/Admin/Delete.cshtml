@@ -1,0 +1,28 @@
+﻿@model MvBlog.Models.Posts
+    @{ 
+        Layout = "~/Views/Shared/_Layout2.cshtml";
+    }
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient-primary text-white text-center rounded-top">
+                    <h3 class="mb-0">❗ Silme Onayı</h3>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title">Bu yazıyı silmek istediğinizden emin misiniz?</h5>
+                    <p><strong>Başlık:</strong> @Model.Title</p>
+                    <p><strong>İçerik:</strong> @Model.Content</p>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">❌ Evet, Sil</button>
+                        <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary">🔙 Geri Dön</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

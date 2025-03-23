@@ -1,0 +1,56 @@
+﻿@model MvBlog.Models.Posts
+    @{ 
+        Layout = "~/Views/Shared/_Layout2.cshtml";
+    }
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient-primary text-white text-center rounded-top">
+                    <h3 class="mb-0">📝 Yeni Blog Yazısı Ekle</h3>
+                </div>
+                <div class="card-body p-4">
+                    @using (Html.BeginForm("Create", "Admin", FormMethod.Post))
+                    {
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">📌 Başlık</label>
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control rounded-pill px-3", required = "required" })
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">📝 İçerik</label>
+                            @Html.TextAreaFor(m => m.Content, new { @class = "form-control rounded-3 px-3", rows = "6", required = "required" })
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">📂 Kategori</label>
+                            @Html.DropDownListFor(m => m.CategoryId, ViewBag.Categories as SelectList, "Kategori Seçiniz", new { @class = "form-control rounded-pill px-3", required = "required" })
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-lg btn-success shadow-sm fw-bold">
+                                📤 Kaydet
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    }
+    .btn-success {
+        background: linear-gradient(135deg, #43A047, #1B5E20);
+        border: none;
+    }
+    .btn-success:hover {
+        background: linear-gradient(135deg, #388E3C, #1B5E20);
+        transform: scale(1.02);
+    }
+    .card {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    
+</style>

@@ -1,0 +1,183 @@
+﻿@model MvBlog.Models.Posts
+@{ 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient-primary text-white text-center rounded-top">
+                    <h3 class="mb-0">📖 Blog Yazısı Detayı</h3>
+                </div>
+                <div class="card-body p-5">
+                    <h5 class="card-title">@Model.Title</h5>
+                    <p class="card-text">@Model.Content</p>
+                    <p class="text-muted">
+                        <small>🕒 @((Model.CreatedAt ?? DateTime.MinValue).ToString("dd MMM yyyy"))</small>
+                    </p>
+
+                    <!-- Yorum Yap Formu Başlangıcı -->
+                    <div class="comment-section mt-5">
+                        <h3 class="text-primary">Yorum Yapın</h3>
+                        <form action="@Url.Action("AddComment", "Home")" method="post">
+                            <div class="form-group">
+                                <label for="commentContent">Yorumunuzu yazın:</label>
+                                <textarea id="commentContent" name="Content" class="form-control" rows="4" placeholder="Yorumunuzu buraya yazın..." required></textarea>
+                            </div>
+                            <input type="hidden" name="PostId" value="@Model.Id" />
+                            <button type="submit" class="btn btn-gradient mt-3 w-100">Yorum Yap</button>
+                        </form>
+                    </div>
+
+                    <!-- Butonlar - Yorum ve Geri Dön -->
+                    <div class="mt-4 d-flex justify-content-between">
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary btn-lg">
+                            🏠 Geri Dön
+                        </a>
+                        <button type="button" class="btn btn-outline-info btn-lg" data-toggle="collapse" data-target="#commentsList">
+                            💬 Yorumları Göster
+                        </button>
+                    </div>
+
+                    <!-- Yorumlar Listesi (Opsiyonel) -->
+                    <div id="commentsList" class="collapse mt-4">
+                        <h4>Yorumlar</h4>
+                        <!-- Buraya yorumları listeleyeceğiz -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Genel Stil İyileştirmeleri */
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f6f9;
+        color: #333;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #00bcd4, #0097a7);
+    }
+
+    /* Blog Yazı Detayı Başlığı */
+    .card-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #2C3E50;
+    }
+
+    .card-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #34495E;
+    }
+
+    .text-muted small {
+        font-size: 0.9rem;
+    }
+
+    /* Yorum Ekleme Formu */
+    .comment-section {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        margin-top: 40px;
+    }
+
+        .comment-section h3 {
+            font-size: 1.9rem;
+            color: #00bcd4;
+            font-weight: 600;
+        }
+
+    textarea {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        padding: 15px;
+        font-size: 1.1rem;
+        transition: border 0.3s ease;
+    }
+
+        textarea:focus {
+            border-color: #00bcd4;
+            outline: none;
+        }
+
+    /* Yorum Yap Butonu */
+    .btn-gradient {
+        background: linear-gradient(135deg, #00bcd4, #0097a7);
+        border: none;
+        color: white;
+        padding: 15px 25px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+        border-radius: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #0097a7, #00bcd4);
+        }
+
+    /* Card Hover Efekti */
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* Card İçerik ve Stil */
+    .card-body {
+        font-size: 1.1rem;
+        color: #34495E;
+    }
+
+    /* Geri Dön Butonu */
+    .btn-outline-secondary {
+        border-color: #95a5a6;
+        color: #95a5a6;
+        padding: 12px 22px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+    /* Yorum Göster Butonu */
+    .btn-outline-info {
+        border-color: #00bcd4;
+        color: #00bcd4;
+        padding: 12px 22px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+    }
+
+        .btn-outline-info:hover {
+            background-color: #00bcd4;
+            color: white;
+        }
+
+    /* Butonlar Arasındaki Boşluk */
+    .d-flex .btn {
+        margin-right: 15px;
+    }
+
+    /* Form Başlıkları */
+    label {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2C3E50;
+    }
+</style>

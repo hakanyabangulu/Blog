@@ -1,0 +1,216 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container mt-5">
+    <!-- Üstteki İstatistikler -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-lg bg-gradient-info text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title mb-0">Toplam Yazılar</h5>
+                    <h2>6</h2>
+                    <small class="text-muted">Son 30 gün içinde toplam yazılar</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-lg bg-gradient-warning text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title mb-0">Toplam Yorumlar</h5>
+                    <h2>0</h2>
+                    <small class="text-muted">Aktif yorumlar sayısı</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-lg bg-gradient-success text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title mb-0">Toplam Kategoriler</h5>
+                    <h2>6</h2>
+                    <small class="text-muted">Mevcut kategoriler</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p>
+
+    </p>
+    <div class="row">
+        <!-- Blog Yazıları Yönetimi -->
+        <!-- Blog Yazıları -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-lg overflow-hidden hover-card">
+                <div class="card-header bg-gradient-primary text-white text-center">
+                    <i class="fas fa-newspaper fa-2x mb-2"></i>
+                    <h5 class="card-title mb-0">Blog Yazıları</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p>Blog yazılarınızı ekleyebilir, düzenleyebilir ve silebilirsiniz. <br><small>Yazı eklemek için tıklayın veya mevcut yazıları yönetin.</small></p>
+                    <a href="@Url.Action("Create", "Admin")" class="btn btn-outline-primary w-100">Yeni Blog Ekle</a>
+                    <a href="@Url.Action("Blogs", "Admin")" class="btn btn-outline-dark w-100 mt-2">Tüm Yazılar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kategoriler -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-lg overflow-hidden hover-card">
+                <div class="card-header bg-gradient-success text-white text-center">
+                    <i class="fas fa-tags fa-2x mb-2"></i>
+                    <h5 class="card-title mb-0">Kategoriler</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p>Kategorileri ekleyebilir ve mevcut kategorileri düzenleyebilirsiniz. <br><small>Yeni kategori eklemek veya mevcut kategorileri yönetmek için tıklayın.</small></p>
+                    <a href="@Url.Action("Create", "Category")" class="btn btn-outline-success w-100">Yeni Kategori</a>
+                    <a href="@Url.Action("Index", "Category")" class="btn btn-outline-dark w-100 mt-2">Tüm Kategoriler</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hızlı Erişim -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 rounded-lg overflow-hidden hover-card">
+                <div class="card-header bg-gradient-danger text-white text-center">
+                    <i class="fas fa-comments fa-2x mb-2"></i>
+                    <h5 class="card-title mb-0">Hızlı Erişim</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p>Hızlı erişim bölümü ile yönetim işlemlerinizi hızla gerçekleştirebilirsiniz. <br><small>İşlemler için gerekli linklere tıklayın.</small></p>
+                    <a href="@Url.Action("Index", "Admin")" class="btn btn-outline-secondary w-100">Anasayfa</a>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-danger w-100 mt-2">Çıkış Yap</a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Hızlı Erişim Bölümü -->
+        <!-- Admin Duyuru Alanı -->
+        <div class="col-md-8 mx-auto mt-4">
+            <div class="alert alert-info text-center" role="alert">
+                <strong>Yeni Özellik Duyurusu:</strong> Blog yazılarında yorumları eklemeye başladık! Tüm yazılarınızda yorum alabilirsiniz. <br>
+                <strong>Özellik Notu:</strong> Yorumlar moderatör onayıyla aktif olacak.
+            </div>
+        </div>
+    </div>
+
+<style>
+    /* Renk ve Arka Plan İyileştirmeleri */
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    }
+
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #1cc88a 0%, #198754 100%);
+    }
+
+    .bg-gradient-danger {
+        background: linear-gradient(135deg, #e74a3b 0%, #be2617 100%);
+    }
+
+    .bg-gradient-dark {
+        background: linear-gradient(135deg, #343a40 0%, #1d2124 100%);
+    }
+
+    .bg-gradient-warning {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    }
+
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    }
+
+    /* Hover Etkileşimi */
+    .hover-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+    }
+
+    / /* Kartların boyutlarını eşitle */
+    . /* Kartların boyutlarını eşitle */
+    .card {
+        height: 100%; /* Kartların yüksekliklerini eşitle */
+        min-height: 350px; /* Minimum yükseklik */
+    }
+
+    /* Kart içeriğinin düzgün hizalanması */
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    /* Kart başlıklarını ve içeriklerini hizalayacak şekilde düzenleme */
+    .card-header {
+        padding: 1.5rem;
+        font-size: 1.2rem;
+        text-align: center;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+
+
+    /* Buton hover efektleri */
+    .btn-outline-primary:hover {
+        background-color: #4e73df;
+        color: #fff;
+    }
+
+    .btn-outline-success:hover {
+        background-color: #1cc88a;
+        color: #fff;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #e74a3b;
+        color: #fff;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        color: #fff;
+    }
+
+    .btn-outline-warning:hover {
+        background-color: #f39c12;
+        color: #fff;
+    }
+
+    /* İstatistik Kartı */
+    .card-body h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+
+    .alert-info {
+        background-color: #d1ecf1;
+        border-color: #bee5eb;
+    }
+
+    .card-footer {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+    .navbar-light .navbar-nav .nav-link:hover {
+        color: #f8f9fa;
+        background-color: #5a32a3;
+        border-radius: 5px;
+    }
+
+    .navbar-light .navbar-nav .nav-link {
+        color: #fff;
+        transition: all 0.3s ease-in-out;
+    }
+
+</style>
+
+<!-- FontAwesome Eklemesi -->
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
