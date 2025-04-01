@@ -48,3 +48,8 @@ Usage
     Visitors: Can browse and read blog posts.
     
     Admin: Can log in and manage blog posts.
+    
+First screen when it works:
+
+    ![Ekran görüntüsü 2025-04-01 144805](https://github.com/user-attachments/assets/5962f6d6-e7e6-4d63-9bff-e5add6b52cf7)
+
